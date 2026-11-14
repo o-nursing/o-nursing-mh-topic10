@@ -1,2 +1,360 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Loading</title></head><body>Loading</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة الموضوع العاشر: الفصام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — الترم الثاني • تمريض الصحة النفسية</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>الموضوع العاشر: الفصام<span class="en">Topic 10 — Schizophrenia</span></h1>
+    <div class="meta">
+      <span class="pill">40 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ + مقالي</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">أسئلة إضافية شاملة كل أفكار الموضوع: التعريف والأرقام، كرابلن وبويلر، الأنواع، الأعراض الإيجابية والسلبية والمعرفية، المراحل التلاتة، والعلاج — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (40)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (15)</button>
+      <button class="lvl" data-lvl="hard">صعب (10)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموضوع العاشر</button>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من محتوى المحاضرة وأسئلة امتحانات دبلوم المعاهد الفنية الصحية<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"id": 1, "level": "easy", "type": "mcq", "q": "Schizophrenia is best described as:", "options": ["A mild, short-term mood change.", "A chronic and severe disorder that affects how a person thinks, feels, and acts.", "A physical disease of the heart.", "A type of personality trait."], "correct": 1, "hint": "Chronic, severe — thinking, feeling, acting.", "explain": "Schizophrenia is a <b>chronic and severe disorder</b> that affects how a person <b>thinks, feels, and acts</b>."},
+  {"id": 2, "level": "easy", "type": "mcq", "q": "Approximately how many individuals out of 1,000 will have Schizophrenia in their lifetime?", "options": ["1 or 2.", "7 or 8.", "70 or 80.", "700 or 800."], "correct": 1, "hint": "Single digits per thousand.", "explain": "Approximately <b>7 or 8 individuals out of 1,000</b> will have Schizophrenia in their lifetime."},
+  {"id": 3, "level": "easy", "type": "mcq", "q": "Schizophrenia is prevalent in about what percentage of the world wide population?", "options": ["0.07%.", "0.7%.", "7%.", "70%."], "correct": 1, "hint": "Less than one percent.", "explain": "Schizophrenia is prevalent in about <b>0.7%</b> of the world wide population."},
+  {"id": 4, "level": "easy", "type": "mcq", "q": "Who coined the term “Dementia praecox” in 1893?", "options": ["Paul Eugen Bleuler.", "Emil Kraepelin.", "Benjamin Rush.", "Philippe Pinel."], "correct": 1, "hint": "Kraepelin — 1893 — Dementia praecox.", "explain": "<b>Emil Kraepelin (1893)</b> coined the term <b>“Dementia praecox”</b>, believing Schizophrenia was an early form of Dementia."},
+  {"id": 5, "level": "easy", "type": "mcq", "q": "Who first used the term Schizophrenia in 1911?", "options": ["Emil Kraepelin.", "Paul Eugen Bleuler.", "Benjamin Rush.", "Dorothea Dix."], "correct": 1, "hint": "Bleuler — 1911 — Schizophrenia.", "explain": "<b>Paul Eugen Bleuler (1911)</b> first used the term <b>Schizophrenia</b>."},
+  {"id": 6, "level": "easy", "type": "mcq", "q": "In the term Schizophrenia, “schiz” means “split” and “phren” means:", "options": ["Body.", "Mind.", "Soul.", "Brain."], "correct": 1, "hint": "Phren = mind.", "explain": "“Schiz” means <b>“split”</b> and “phren” means <b>“mind”</b> — the split mind."},
+  {"id": 7, "level": "easy", "type": "tf", "q": "Schizophrenia is a chronic and severe disorder that affects how a person thinks, feels, and acts.", "correct": true, "hint": "The lecture's first sentence.", "explain": "TRUE — that is the lecture's definition of Schizophrenia."},
+  {"id": 8, "level": "easy", "type": "mcq", "q": "In Paranoid Schizophrenia, a person feels:", "options": ["Extremely suspicious, persecuted, or grandiose.", "Withdrawn, mute, and negative.", "Incoherent in speech and thought, without delusions.", "Cheerful and fully relaxed."], "correct": 0, "hint": "Paranoid = suspicious and persecuted.", "explain": "In <b>Paranoid Schizophrenia</b>, a person feels <b>extremely suspicious, persecuted, or grandiose</b>, or a combination of these emotions."},
+  {"id": 9, "level": "easy", "type": "mcq", "q": "In Catatonic Schizophrenia, a person is:", "options": ["Extremely suspicious and grandiose.", "Withdrawn, mute, and negative, often assuming very unusual body positions.", "Incoherent in speech and thought.", "Cheerful and talkative."], "correct": 1, "hint": "Catatonic = still, mute, strange postures.", "explain": "In <b>Catatonic Schizophrenia</b>, a person is <b>withdrawn, mute, and negative</b> and often assumes <b>very unusual body positions</b>."},
+  {"id": 10, "level": "easy", "type": "mcq", "q": "In Disorganized Schizophrenia, a person is:", "options": ["Often incoherent in speech and thought, but may not have delusions.", "Extremely suspicious and persecuted.", "Withdrawn and mute.", "Free of all symptoms."], "correct": 0, "hint": "Disorganized = incoherent speech and thought.", "explain": "In <b>Disorganized Schizophrenia</b>, a person is often <b>incoherent in speech and thought</b>, but may not have delusions."},
+  {"id": 11, "level": "easy", "type": "mcq", "q": "In Residual Schizophrenia, a person:", "options": ["Is no longer experiencing delusions or hallucinations, but has no motivation or interest in life.", "Has severe hallucinations every day.", "Is extremely suspicious and grandiose.", "Has just had the first psychotic episode."], "correct": 0, "hint": "Residual = the positive symptoms are gone, but so is the motivation.", "explain": "In <b>Residual Schizophrenia</b>, a person is <b>no longer experiencing delusions or hallucinations, but has no motivation or interest in life</b>."},
+  {"id": 12, "level": "easy", "type": "mcq", "q": "Auditory Hallucination is:", "options": ["False perception of seeing flashes or light.", "False perception of sound, usually voices.", "False perception of smell.", "False perception of taste."], "correct": 1, "hint": "Auditory = hearing — usually voices.", "explain": "<b>Auditory Hallucination</b> is a false perception of <b>sound, usually voices</b>."},
+  {"id": 13, "level": "easy", "type": "mcq", "q": "Hallucination primarily involving taste is termed as:", "options": ["Gustatory hallucination.", "Tactile hallucination.", "Olfactory hallucination.", "Visual hallucination."], "correct": 0, "hint": "Gustatory = taste.", "explain": "Hallucination involving <b>taste</b> is a <b>Gustatory hallucination</b>."},
+  {"id": 14, "level": "easy", "type": "mcq", "q": "False perception of smell is:", "options": ["Visual hallucination.", "Gustatory hallucination.", "Olfactory hallucination.", "Tactile hallucination."], "correct": 2, "hint": "Olfactory = smell.", "explain": "False perception of <b>smell</b> is an <b>Olfactory hallucination</b>."},
+  {"id": 15, "level": "easy", "type": "tf", "q": "Flat affect is a positive symptom for schizophrenia.", "correct": false, "hint": "Flat affect is NEGATIVE — a repeated exam trap.", "explain": "FALSE — <b>Flat affect</b> is a <b>negative</b> symptom (reduced expression of emotions), not a positive one. This is a repeated trap in the diploma exams."},
+  {"id": 16, "level": "med", "type": "mcq", "q": "Which of the following is NOT listed in the book among the psychotic disorders?", "options": ["Schizoaffective disorder.", "Delusional disorder.", "Generalized anxiety disorder.", "Drug-induced psychosis."], "correct": 2, "hint": "The book lists six psychotic disorders — anxiety is not one of them.", "explain": "The psychotic disorders listed are: <b>schizoaffective disorder, delusional disorder, brief psychotic episodes, psychotic Depression, bipolar affective disorder, and drug-induced psychosis</b>. Generalized anxiety disorder is not among them."},
+  {"id": 17, "level": "med", "type": "mcq", "q": "Which of the following is one of the five factors suggested in the etiology of Schizophrenia?", "options": ["Genetics.", "High blood pressure.", "Excess sleep.", "Vitamin D deficiency."], "correct": 0, "hint": "One of the five: genetics, prenatal development, early environment, neurobiology/psychological, social processes.", "explain": "<b>Genetics</b> is one of the five contributory factors suggested in the etiology of Schizophrenia."},
+  {"id": 18, "level": "med", "type": "mcq", "q": "A risk factor for Schizophrenia is age between:", "options": ["5 and 15 years.", "16 and 40 years.", "41 and 60 years.", "61 and 80 years."], "correct": 1, "hint": "The risk age window in the lecture.", "explain": "Age <b>between 16 and 40 years</b> is a risk factor for Schizophrenia."},
+  {"id": 19, "level": "med", "type": "mcq", "q": "Which of the following is a risk factor for Schizophrenia?", "options": ["Presence amongst first-degree relatives.", "High social class.", "Early onset for women.", "Good prenatal nutrition."], "correct": 0, "hint": "Family history — first-degree relatives.", "explain": "<b>Presence amongst first-degree relatives</b> is a risk factor for Schizophrenia."},
+  {"id": 20, "level": "med", "type": "mcq", "q": "Substance misuse as a risk factor for Schizophrenia refers to:", "options": ["Alcohol only.", "Stimulants.", "Caffeine only.", "Nicotine only."], "correct": 1, "hint": "The lecture names stimulants.", "explain": "Substance misuse — <b>stimulants</b> — is listed as a risk factor."},
+  {"id": 21, "level": "med", "type": "mcq", "q": "The cause of Schizophrenia is:", "options": ["Fully known and proven.", "Still unclear.", "A single virus.", "Poor diet alone."], "correct": 1, "hint": "The lecture says so directly.", "explain": "<b>The cause of Schizophrenia is still unclear.</b> Theories include genetics, biology (imbalance in the brain's chemistry), and possible viral infections and immune disorders."},
+  {"id": 22, "level": "med", "type": "mcq", "q": "A delusion is:", "options": ["A false perception of a real stimulus.", "A false fixed belief that cannot change by conflicting evidence.", "A new word created by the patient.", "A repetitive pattern of physical action."], "correct": 1, "hint": "Fixed, false, unchangeable by evidence or reasoning.", "explain": "A <b>delusion</b> is a <b>false fixed belief</b> that cannot change by conflicting evidence, is not consistent with the patient's cultural background, and cannot be corrected by experience or reasoning."},
+  {"id": 23, "level": "med", "type": "mcq", "q": "Thought broadcasting, thought insertion and thought withdrawal are types of:", "options": ["Hallucinations.", "Delusions.", "Mood symptoms.", "Movement disorders."], "correct": 1, "hint": "All three are listed under types of delusions.", "explain": "<b>Thought broadcasting, thought insertion and thought withdrawal</b> are types of <b>delusions</b>."},
+  {"id": 24, "level": "med", "type": "mcq", "q": "A nihilistic delusion is:", "options": ["A false feeling that the self, others, or the world is nonexistent or ending.", "A false belief that one is extremely important.", "A false perception of sound.", "A belief that thoughts are being broadcast."], "correct": 0, "hint": "Nihilistic = nothing exists.", "explain": "<b>Nihilistic delusion</b>: a false feeling that <b>the self, others, or the world is nonexistent or ending</b>."},
+  {"id": 25, "level": "med", "type": "tf", "q": "Gustatory hallucination is a false perception of smell.", "correct": false, "hint": "Gustatory = taste; smell = olfactory. A repeated trap.", "explain": "FALSE — <b>Gustatory hallucination</b> is a false perception of <b>taste</b>. False perception of <b>smell</b> is an <b>olfactory</b> hallucination. This statement is a repeated trap in the bank and the diploma exams."},
+  {"id": 26, "level": "med", "type": "tf", "q": "Delusion is misperception or misinterpretation of real external sensory stimuli.", "correct": false, "hint": "That is the definition of illusion, not delusion.", "explain": "FALSE — misperception or misinterpretation of <b>real</b> external sensory stimuli is an <b>illusion</b>. A delusion is a false fixed belief."},
+  {"id": 27, "level": "med", "type": "mcq", "q": "Which of the following is a NEGATIVE symptom of Schizophrenia?", "options": ["Hallucinations.", "Flat affect.", "Delusions.", "Thought disorders."], "correct": 1, "hint": "Negative = less than normal — flat affect.", "explain": "<b>Flat affect</b> (reduced expression of emotions) is a <b>negative</b> symptom. Hallucinations, delusions and thought disorders are positive symptoms."},
+  {"id": 28, "level": "med", "type": "mcq", "q": "Poor “executive functioning” in Schizophrenia means difficulty with:", "options": ["Hearing voices.", "Understanding information and using it to make decisions.", "Moving the body.", "Sleeping at night."], "correct": 1, "hint": "Executive functioning = understand + decide.", "explain": "Poor <b>executive functioning</b> is the inability to <b>understand information and use it to make decisions</b> — a cognitive symptom."},
+  {"id": 29, "level": "med", "type": "mcq", "q": "A diagnosis of Schizophrenia is assigned if at least how many symptoms are present for a significant portion of time within 1 month?", "options": ["One.", "Two.", "Four.", "Six."], "correct": 1, "hint": "At least two of the six listed symptoms.", "explain": "A diagnosis is assigned if <b>at least two</b> of the following are present for a significant portion of time within <b>1 month</b>: hallucinations, delusions, disorganized speech, catatonic behavior, disorganized behavior, negative symptoms."},
+  {"id": 30, "level": "med", "type": "written", "q": "List the three categories of symptoms of Schizophrenia and give one example of each.", "model": "1) Positive symptoms — e.g. hallucinations or delusions.\n2) Negative symptoms — e.g. flat affect or reduced speaking.\n3) Cognitive symptoms — e.g. poor executive functioning or trouble focusing.", "hint": "Three categories: positive (added), negative (missing), cognitive (thinking).", "explain": "The three categories are: <b>positive</b> (e.g. hallucinations, delusions), <b>negative</b> (e.g. flat affect, reduced speaking) and <b>cognitive</b> (e.g. poor executive functioning, trouble focusing)."},
+  {"id": 31, "level": "hard", "type": "mcq", "q": "What is the correct order of the three phases of Schizophrenia?", "options": ["Psychotic → Prodromal → Residual.", "Prodromal → Psychotic (acute) → Residual (chronic).", "Residual → Prodromal → Psychotic.", "Prodromal → Residual → Psychotic."], "correct": 1, "hint": "Before the episode, the episode, between episodes.", "explain": "The three phases in order are: <b>Prodromal → Psychotic (acute phase) → Residual (chronic phase)</b>."},
+  {"id": 32, "level": "hard", "type": "mcq", "q": "The prodromal phase of Schizophrenia is marked by:", "options": ["Positive symptoms and delusions.", "Decline in functioning that precedes the 1st psychotic episode; socially withdrawn, irritable; physical complaints.", "Negative symptoms between episodes.", "Disordered thought process only."], "correct": 1, "hint": "Prodromal = before the first episode.", "explain": "The <b>prodromal</b> phase: <b>decline in functioning that precedes the 1st psychotic episode; socially withdrawn, irritable; physical complaints; newfound interest in religion / the occult</b>."},
+  {"id": 33, "level": "hard", "type": "mcq", "q": "The residual (chronic) phase of Schizophrenia:", "options": ["Occurs between episodes of psychosis and is marked by negative symptoms.", "Is the first episode of the illness.", "Has only positive symptoms.", "Occurs before any symptoms appear."], "correct": 0, "hint": "Residual = between episodes, negative symptoms dominate.", "explain": "The <b>residual (chronic) phase</b> occurs <b>between episodes of psychosis</b> and is marked by <b>negative symptoms</b> (flat affect, social withdrawal) and odd thinking and behaviour."},
+  {"id": 34, "level": "hard", "type": "mcq", "q": "Which of the following is recommended by the treatment guidelines for Schizophrenia?", "options": ["Insulin shock therapy.", "Art therapy.", "Prefrontal lobotomy.", "Bloodletting."], "correct": 1, "hint": "One of the five recommended interventions.", "explain": "<b>Art therapy</b> is one of the five interventions the treatment guidelines recommend: cognitive behavioral therapy, family interventions, art therapy, support groups, and antipsychotic medication."},
+  {"id": 35, "level": "hard", "type": "mcq", "q": "A psychological intervention the mental health nurse should deliver is to:", "options": ["Argue with the patient's delusions.", "Normalize psychotic experiences.", "Isolate the patient from others.", "Avoid talking to the patient."], "correct": 1, "hint": "Normalize — make the experience feel less strange.", "explain": "The nurse should <b>normalize psychotic experiences</b>, establish a collaborative and therapeutic relationship, and reduce psychotic symptoms by modifying thought processes and enhancing coping strategies."},
+  {"id": 36, "level": "hard", "type": "mcq", "q": "Where there is an increased risk of harm to others or self, including self-neglect, the nurse should:", "options": ["Ignore the risk.", "Develop appropriate risk management strategies.", "Discharge the patient.", "Restrain the patient permanently."], "correct": 1, "hint": "Risk management is the nurse's duty here.", "explain": "Where there is an increased risk of harm to others or self, including self-neglect, the nurse should develop <b>appropriate risk management strategies</b>."},
+  {"id": 37, "level": "hard", "type": "tf", "q": "A residual schizophrenic person is no longer experiencing delusions or hallucinations, but has no motivation or interest in life.", "correct": true, "hint": "That is the lecture's definition of residual schizophrenia.", "explain": "TRUE — a <b>residual</b> schizophrenic person is no longer experiencing delusions or hallucinations, but has <b>no motivation or interest in life</b>. This statement appears in the diploma exams."},
+  {"id": 38, "level": "hard", "type": "mcq", "q": "Paranoid delusion is a mixing of delusions including:", "options": ["Persecutory delusions, delusions of reference, and grandeur.", "Thought insertion, withdrawal and broadcasting only.", "Nihilistic and somatic delusions only.", "Delusions of control and poverty only."], "correct": 0, "hint": "Three ingredients mixed together.", "explain": "<b>Paranoid delusion</b> is a mixing of delusions including <b>persecutory delusions and delusions of reference, and grandeur</b>. This appears in the bank and in the diploma exams."},
+  {"id": 39, "level": "hard", "type": "mcq", "q": "A patient expresses the belief that the armed force is out to kill him. This is an example of:", "options": ["Hallucinations.", "Delusion of persecution.", "Delusion of reference.", "Depersonalization."], "correct": 1, "hint": "“Out to kill him” = persecution.", "explain": "The belief that the armed force is out to kill him is a <b>delusion of persecution</b>. (From the book's own Questions for Further Learning.)"},
+  {"id": 40, "level": "hard", "type": "written", "q": "List the three phases of Schizophrenia and describe each one briefly.", "model": "1) Prodromal: decline in functioning that precedes the 1st psychotic episode; socially withdrawn, irritable; physical complaints; newfound interest in religion / the occult.\n2) Psychotic (acute phase): positive symptoms; perceptual disturbances (e.g. auditory hallucinations); delusions (usually secondary, delusion of reference common); disordered thought process / content.\n3) Residual (chronic phase): occurs between episodes of psychosis; marked by negative symptoms (flat affect, social withdrawal); odd thinking and behaviour.", "hint": "Three phases: before the episode, the episode, between episodes.", "explain": "The three phases are: <b>Prodromal</b> (decline before the 1st episode, withdrawn and irritable), <b>Psychotic (acute)</b> (positive symptoms, hallucinations, delusions, disordered thought) and <b>Residual (chronic)</b> (between episodes, negative symptoms, odd thinking and behaviour)."}
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_topic10_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 40 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=40);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl);
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+});
+refreshHome();
+</script>
+</body>
+</html>
