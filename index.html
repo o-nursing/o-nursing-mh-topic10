@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 78 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. List the three categories of symptoms of Schizophrenia and give one example of each.</summary><p>Positive symptoms (hallucinations), negative symptoms (flat affect) and cognitive symptoms (difficulty concentrating).</p><small>Memo pp. 71-73</small></details><details dir="ltr"><summary>14. List the three phases of Schizophrenia and describe each one briefly.</summary><p>Prodromal phase: early changes in functioning. Psychotic phase: prominent psychotic symptoms. Residual phase: overt symptoms diminish and some difficulties may remain.</p><small>Memo pp. 74</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -832,9 +839,9 @@ const QUESTIONS = [
    "Philippe Pinel."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "كرابلن صاغ مصطلح «الخرف المبكر» سنة 1893.",
-  "src": "Transferred from the memo — Topic 10 question page (Q8)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.68 | PDF p.69",
+  "explain": "Schizophrenia as a medical label originates from the work of Emil Kraepelin (1893) who coined the term “Dementia praecox”, believing that Schizophrenia was an early form of Dementia. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-MCQ-Q9",
@@ -848,9 +855,9 @@ const QUESTIONS = [
    "Dorothea Dix."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.68-77 | Topic 10",
   "explain": "بلويلر استخدم مصطلح Schizophrenia لأول مرة سنة 1911.",
-  "src": "Transferred from the memo — Topic 10 question page (Q9)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-MCQ-Q10",
@@ -864,9 +871,9 @@ const QUESTIONS = [
    "Brain."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "schiz يعني انقسام وphren يعني العقل.",
-  "src": "Transferred from the memo — Topic 10 question page (Q10)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.68 | PDF p.69",
+  "explain": "Schizophrenia being an early form of Dementia, first used the term Schizophrenia – “schiz” meaning “split” and “phren” meaning “mind”. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-MCQ-Q11",
@@ -880,9 +887,9 @@ const QUESTIONS = [
    "Drug-induced psychosis."
   ],
   "correct": 2,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Identify the exception. Check which options belong to the same group. Memo pp.68-77 | Topic 10",
   "explain": "اضطراب القلق العام مش من الاضطرابات الذهانية المذكورة.",
-  "src": "Transferred from the memo — Topic 10 question page (Q11)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-MCQ-Q12",
@@ -896,9 +903,9 @@ const QUESTIONS = [
    "Early onset for women."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "السن من 16 لـ40 عامل خطر.",
-  "src": "Transferred from the memo — Topic 10 question page (Q12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.69 | PDF p.70",
+  "explain": "Age – between the ages of 16 and 40 years (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-MCQ-Q13",
@@ -912,9 +919,9 @@ const QUESTIONS = [
    "Cheerful and fully relaxed."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "البارانوي: شك شديد أو إحساس بالاضطهاد أو العظمة.",
-  "src": "Transferred from the memo — Topic 10 question page (Q13)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.70 | PDF p.71",
+  "explain": "Paranoid Schizophrenia — A person feels extremely suspicious, persecuted, or grandiose, or experiences a combination of these emotions. (Memo p.70 | PDF p.71)",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-MCQ-Q14",
@@ -928,9 +935,9 @@ const QUESTIONS = [
    "False perception of taste."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الهلوسة السمعية إدراك خاطئ للصوت، عادة أصوات.",
-  "src": "Transferred from the memo — Topic 10 question page (Q14)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.71 | PDF p.72",
+  "explain": "Auditory Hallucination: False perception of sound, usually voices (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-MCQ-Q15",
@@ -944,9 +951,9 @@ const QUESTIONS = [
    "Tactile hallucination."
   ],
   "correct": 2,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "إدراك خاطئ للشم = هلوسة شمية.",
-  "src": "Transferred from the memo — Topic 10 question page (Q15)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.71 | PDF p.72",
+  "explain": "Olfactory Hallucination: False perception of smell. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-MCQ-Q16",
@@ -960,9 +967,9 @@ const QUESTIONS = [
    "Cheerful and talkative."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الكتاتوني: منسحب وصامت وسلبي وبياخد أوضاع جسم غريبة.",
-  "src": "Transferred from the memo — Topic 10 question page (Q16)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.70 | PDF p.71",
+  "explain": "Catatonic Schizophrenia — A person is withdrawn, mute, and negative and often assumes very unusual body positions. (Memo p.70 | PDF p.71)",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-MCQ-Q17",
@@ -976,9 +983,9 @@ const QUESTIONS = [
    "Free of all symptoms."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "غير المنظم: كلام وتفكير غير متماسك، وممكن ما يكونش عنده ضلالات.",
-  "src": "Transferred from the memo — Topic 10 question page (Q17)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.70 | PDF p.71",
+  "explain": "Disorganized Schizophrenia — A person is often incoherent in speech and thought, but may not have delusions. (Memo p.70 | PDF p.71)",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-MCQ-Q19",
@@ -992,9 +999,9 @@ const QUESTIONS = [
    "61 and 80 years."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "عامل الخطر: السن بين 16 و40 سنة.",
-  "src": "Transferred from the memo — Topic 10 question page (Q19)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.69 | PDF p.70",
+  "explain": "Age – between the ages of 16 and 40 years (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-MCQ-Q20",
@@ -1008,9 +1015,9 @@ const QUESTIONS = [
    "Good prenatal nutrition."
   ],
   "correct": 0,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "وجوده عند أقارب الدرجة الأولى عامل خطر.",
-  "src": "Transferred from the memo — Topic 10 question page (Q20)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.69 | PDF p.70",
+  "explain": "Presence amongst first-degree relatives (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-MCQ-Q21",
@@ -1024,9 +1031,9 @@ const QUESTIONS = [
    "Nicotine only."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "إساءة المواد المقصودة هنا: المنشطات.",
-  "src": "Transferred from the memo — Topic 10 question page (Q21)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.69 | PDF p.70",
+  "explain": "Substance misuse – stimulants. (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-MCQ-Q22",
@@ -1040,9 +1047,9 @@ const QUESTIONS = [
    "Poor diet alone."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "سبب الفصام لسه غير واضح.",
-  "src": "Transferred from the memo — Topic 10 question page (Q22)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.70 | PDF p.71",
+  "explain": "The cause of Schizophrenia is still unclear. (Memo p.70 | PDF p.71)",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-MCQ-Q23",
@@ -1056,49 +1063,49 @@ const QUESTIONS = [
    "A repetitive pattern of physical action."
   ],
   "correct": 1,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الضلال معتقد خاطئ ثابت ما بيتغيرش بالأدلة المخالفة.",
-  "src": "Transferred from the memo — Topic 10 question page (Q23)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.71 | PDF p.72",
+  "explain": "False fixed beliefs cannot change by conflicting evidence, it is not consistent of the patient cultural background and cannot be corrected by experience or reasoning. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-TF-Q27",
   "level": "med",
   "type": "tf",
-  "q": "Bleuler first used the term Schizophrenia in 1911. a) True b) False",
+  "q": "Bleuler first used the term Schizophrenia in 1911.",
   "correct": true,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.68-77 | Topic 10",
   "explain": "صح — بلويلر استخدم المصطلح سنة 1911.",
-  "src": "Transferred from the memo — Topic 10 question page (Q27)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-TF-Q29",
   "level": "med",
   "type": "tf",
-  "q": "Gustatory hallucination is a false perception of smell. a) True b) False",
+  "q": "Gustatory hallucination is a false perception of smell.",
   "correct": false,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.68-77 | Topic 10",
   "explain": "غلط — الهلوسة الذوقية إدراك خاطئ للطعم، والشم هلوسة شمية.",
-  "src": "Transferred from the memo — Topic 10 question page (Q29)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-TF-Q30",
   "level": "easy",
   "type": "tf",
-  "q": "Delusion is misperception or misinterpretation of real external sensory stimuli. a) True b) False",
+  "q": "Delusion is misperception or misinterpretation of real external sensory stimuli.",
   "correct": false,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.68-77 | Topic 10",
   "explain": "غلط — ده تعريف الوهم (Illusion)؛ الضلال معتقد خاطئ ثابت.",
-  "src": "Transferred from the memo — Topic 10 question page (Q30)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-TF-Q31",
   "level": "hard",
   "type": "tf",
-  "q": "A diagnosis of Schizophrenia is assigned if at least two symptoms are present for a significant portion of time within a period of 1 month. a) True b) False",
+  "q": "A diagnosis of Schizophrenia is assigned if at least two symptoms are present for a significant portion of time within a period of 1 month.",
   "correct": true,
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "صح — عرضين على الأقل لفترة مهمة خلال شهر.",
-  "src": "Transferred from the memo — Topic 10 question page (Q31)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.73 | PDF p.74",
+  "explain": "A diagnosis of Schizophrenia is assigned if at least two of the following symptoms are present for a significant portion of time within a period of 1 month: (Memo p.73 | PDF p.74)",
+  "src": "Memo p.73 | PDF p.74"
  },
  {
   "id": "L-T10-WRITTEN-Q33",
@@ -1106,9 +1113,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the five types of hallucination with a brief definition of each.",
   "model": "Auditory: false perception of sound, usually voices. Visual: false perception of seeing flashes or light. Olfactory: false perception of smell. Gustatory: false perception of taste, such as unpleasant taste. Tactile: false perception of touch or surface sensation.",
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.68-77 | Topic 10",
   "explain": "Auditory: false perception of sound, usually voices. Visual: false perception of seeing flashes or light. Olfactory: false perception of smell. Gustatory: false perception of taste, such as unpleasant taste. Tactile: false perception of touch or surface sensation.",
-  "src": "Transferred from the memo — Topic 10 question page (Q33)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "L-T10-WRITTEN-Q34",
@@ -1116,9 +1123,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the eight types of delusions mentioned in the lecture.",
   "model": "Delusions of control — Thought broadcasting — Thought insertion — Thought withdrawal — Delusions of persecution — Delusions of reference — Delusions of grandiosity — Nihilistic delusions.",
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.68-77 | Topic 10",
   "explain": "Delusions of control — Thought broadcasting — Thought insertion — Thought withdrawal — Delusions of persecution — Delusions of reference — Delusions of grandiosity — Nihilistic delusions.",
-  "src": "Transferred from the memo — Topic 10 question page (Q34)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "L-T10-WRITTEN-Q36",
@@ -1126,9 +1133,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the five interventions recommended by the treatment guidelines, and three psychological interventions the mental health nurse should deliver.",
   "model": "Guidelines recommend: Cognitive behavioral therapy; Family interventions; Art therapy; Support groups; Antipsychotic medication. Psychological interventions include: establish a collaborative and therapeutic relationship; normalize psychotic experiences; reduce psychotic symptoms by modifying thought processes and enhancing coping strategies (also prevent social isolation, promote social functioning, focus on relapse prevention, alleviate symptoms).",
-  "hint": "Hint: this question is transferred from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.68-77 | Topic 10",
   "explain": "Guidelines recommend: Cognitive behavioral therapy; Family interventions; Art therapy; Support groups; Antipsychotic medication. Psychological interventions include: establish a collaborative and therapeutic relationship; normalize psychotic experiences; reduce psychotic symptoms by modifying thought processes and enhancing coping strategies (also prevent social isolation, promote social functioning, focus on relapse prevention, alleviate symptoms).",
-  "src": "Transferred from the memo — Topic 10 question page (Q36)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-01",
@@ -1143,8 +1150,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 1. Definition in the memo — the answer is stated there.",
-  "explain": "اضطراب مزمن وشديد بيأثر في التفكير والمشاعر والتصرفات.",
-  "src": "p.86 — 1. Definition"
+  "explain": "Schizophrenia is a chronic and severe disorder that affects how a person thinks, feels, and acts. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-02",
@@ -1159,8 +1166,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 1. Definition in the memo — the answer is stated there.",
-  "explain": "حوالي 7 أو 8 من كل 1000 خلال العمر.",
-  "src": "p.86 — 1. Definition"
+  "explain": "Approximately 7 or 8 individuals out of 1,000 will have Schizophrenia in their lifetime. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-03",
@@ -1175,8 +1182,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 1. Definition in the memo — the answer is stated there.",
-  "explain": "بيحصل في كل الثقافات والبلدان.",
-  "src": "p.86 — 1. Definition"
+  "explain": "It occurs in all cultures and countries and prevalent in about 0.7% of world wide population. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-04",
@@ -1191,8 +1198,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 2. History (Kraepelin & Bleuler) in the memo — the answer is stated there.",
-  "explain": "كرابلن اعتبره شكل مبكر من الخرف.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "explain": "Schizophrenia as a medical label originates from the work of Emil Kraepelin (1893) who coined the term “Dementia praecox”, believing that Schizophrenia was an early form of Dementia. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-05",
@@ -1207,8 +1214,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 2. History (Kraepelin & Bleuler) in the memo — the answer is stated there.",
-  "explain": "بلويلر ابتعد عن فكرة إنه خرف مبكر.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "explain": "Schizophrenia being an early form of Dementia, first used the term Schizophrenia – “schiz” meaning “split” and “phren” meaning “mind”. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-06",
@@ -1223,8 +1230,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 2. History (Kraepelin & Bleuler) in the memo — the answer is stated there.",
-  "explain": "مصنف طبيًا كاضطراب ذهاني.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "explain": "Schizophrenia is medically classified as a psychotic disorder; the psychotic disorders also include: (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-07",
@@ -1239,8 +1246,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 2. History (Psychotic disorders) in the memo — the answer is stated there.",
-  "explain": "الذهان الناتج عن المخدرات من الاضطرابات الذهانية المذكورة.",
-  "src": "p.87 — 2. History (Psychotic disorders)"
+  "explain": "Drug-induced psychosis (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-GEN-08",
@@ -1256,7 +1263,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review 3. Etiology & Risk Factors in the memo — the answer is stated there.",
   "explain": "عوامل مساهمة: وراثة ونمو قبل الولادة وبيئة مبكرة وبيولوجيا عصبية وعمليات اجتماعية.",
-  "src": "p.87 — 3. Etiology & Risk Factors"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-09",
@@ -1271,8 +1278,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 3. Etiology & Risk Factors (Risk Factors) in the memo — the answer is stated there.",
-  "explain": "سوء التغذية قبل الولادة عامل خطر.",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "explain": "Poor prenatal nutrition (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-GEN-10",
@@ -1287,8 +1294,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 3. Etiology & Risk Factors (Risk Factors) in the memo — the answer is stated there.",
-  "explain": "مضاعفات الولادة عامل خطر.",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "explain": "Obstetric complications (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-GEN-11",
@@ -1303,8 +1310,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 3. Etiology & Risk Factors (Risk Factors) in the memo — the answer is stated there.",
-  "explain": "البداية المبكرة عند الرجال عامل خطر.",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "explain": "Gender – early onset for men (Memo p.69 | PDF p.70)",
+  "src": "Memo p.69 | PDF p.70"
  },
  {
   "id": "T10-GEN-12",
@@ -1320,7 +1327,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review 3. Etiology & Risk Factors in the memo — the answer is stated there.",
   "explain": "نظريات: وراثة، كيمياء مخ، وعدوى فيروسية واضطرابات مناعة محتملة.",
-  "src": "p.88 — 3. Etiology & Risk Factors"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-13",
@@ -1335,8 +1342,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 4. Types of Schizophrenia in the memo — the answer is stated there.",
-  "explain": "أعراض فصام واضطراب مزاج كبير زي الاكتئاب مع بعض.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "explain": "Schizoaffective disorder — A person has symptoms of both Schizophrenia and a major mood disorder such as Depression. (Memo p.70 | PDF p.71)",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-GEN-14",
@@ -1351,8 +1358,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 5. Symptoms in the memo — the answer is stated there.",
-  "explain": "ثلاث فئات: إيجابية وسلبية ومعرفية.",
-  "src": "p.89 — 5. Symptoms"
+  "explain": "The symptoms of Schizophrenia fall into three categories: positive, negative, and cognitive. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-15",
@@ -1367,8 +1374,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 5. Symptoms (Positive symptoms) in the memo — the answer is stated there.",
-  "explain": "الأعراض الإيجابية سلوكيات ذهانية مش بتتشاف عادة عند الأصحاء.",
-  "src": "p.89 — 5. Symptoms (Positive symptoms)"
+  "explain": "Positive symptoms are psychotic behaviors not generally seen in healthy people. People with positive symptoms may “lose touch” with some aspects of reality. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-16",
@@ -1383,8 +1390,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 5. Symptoms (Positive symptoms) in the memo — the answer is stated there.",
-  "explain": "ممكن يفقدوا الاتصال بجوانب من الواقع.",
-  "src": "p.89 — 5. Symptoms (Positive symptoms)"
+  "explain": "Positive symptoms are psychotic behaviors not generally seen in healthy people. People with positive symptoms may “lose touch” with some aspects of reality. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-17",
@@ -1399,8 +1406,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
-  "explain": "الهلوسة إدراك حسي خاطئ من غير مثير خارجي حقيقي.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "explain": "False sensory perception not associated with real external stimuli; there may or may not be a delusional interpretation of the hallucinatory experience. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-18",
@@ -1415,8 +1422,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
-  "explain": "الهلوسة البصرية: ومضات أو نور.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "explain": "Visual Hallucination: False perception of seeing flashes or light. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-19",
@@ -1431,8 +1438,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
-  "explain": "الهلوسة اللمسية: لمس أو إحساس سطحي.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "explain": "Tactile Hallucination: False perception of touch or surface sensation. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-20",
@@ -1447,8 +1454,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
-  "explain": "الهلوسة الذوقية طعم، مش شم — فخ متكرر.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "explain": "Gustatory Hallucination: False perception of taste, such as unpleasant taste. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-21",
@@ -1463,8 +1470,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 5. Symptoms (Delusions) in the memo — the answer is stated there.",
-  "explain": "الضلالات ما بتتصححش بالخبرة أو المنطق.",
-  "src": "p.89 — 5. Symptoms (Delusions)"
+  "explain": "False fixed beliefs cannot change by conflicting evidence, it is not consistent of the patient cultural background and cannot be corrected by experience or reasoning. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-22",
@@ -1479,8 +1486,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 5. Symptoms (Delusions) in the memo — the answer is stated there.",
-  "explain": "بث الأفكار من أنواع الضلالات.",
-  "src": "p.89 — 5. Symptoms (Delusions)"
+  "explain": "Thought broadcasting (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-23",
@@ -1495,8 +1502,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 5. Symptoms (Delusions) in the memo — the answer is stated there.",
-  "explain": "الضلالات العدمية من الأنواع المذكورة.",
-  "src": "p.90 — 5. Symptoms (Delusions)"
+  "explain": "Nihilistic delusions (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-24",
@@ -1511,8 +1518,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 5. Symptoms (Positive symptoms) in the memo — the answer is stated there.",
-  "explain": "اضطرابات التفكير والحركة ضمن الأعراض الإيجابية.",
-  "src": "p.90 — 5. Symptoms (Positive symptoms)"
+  "explain": "Positive Symptoms (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-25",
@@ -1527,8 +1534,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 5. Symptoms (Negative symptoms) in the memo — the answer is stated there.",
-  "explain": "الأعراض السلبية مرتبطة باضطراب المشاعر والسلوكيات الطبيعية.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "explain": "Negative symptoms are associated with disruptions to normal emotions and behaviors. (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-26",
@@ -1543,8 +1550,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review 5. Symptoms (Negative symptoms) in the memo — the answer is stated there.",
-  "explain": "تسطح الوجدان: قلة التعبير عن المشاعر بالوش أو نبرة الصوت.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "explain": "“Flat affect” (reduced expression of emotions via facial expression or voice tone) (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-27",
@@ -1559,8 +1566,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review 5. Symptoms (Negative symptoms) in the memo — the answer is stated there.",
-  "explain": "قلة الكلام عرض سلبي.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "explain": "Reduced speaking. (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-28",
@@ -1576,7 +1583,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review 5. Symptoms (Cognitive symptoms) in the memo — the answer is stated there.",
   "explain": "أعراض معرفية: ضعف وظائف تنفيذية وتركيز وذاكرة عاملة.",
-  "src": "p.90 — 5. Symptoms (Cognitive symptoms)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-29",
@@ -1591,8 +1598,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 5. Symptoms (Cognitive symptoms) in the memo — the answer is stated there.",
-  "explain": "الذاكرة العاملة: استخدام المعلومة فور تعلمها.",
-  "src": "p.90 — 5. Symptoms (Cognitive symptoms)"
+  "explain": "Problems with “working memory” (the ability to use information immediately after learning it). (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-30",
@@ -1607,8 +1614,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Hint: review Diagnosis in the memo — the answer is stated there.",
-  "explain": "عرضين على الأقل لفترة مهمة خلال شهر.",
-  "src": "p.91 — Diagnosis"
+  "explain": "A diagnosis of Schizophrenia is assigned if at least two of the following symptoms are present for a significant portion of time within a period of 1 month: (Memo p.73 | PDF p.74)",
+  "src": "Memo p.73 | PDF p.74"
  },
  {
   "id": "T10-GEN-31",
@@ -1623,8 +1630,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review Diagnosis in the memo — the answer is stated there.",
-  "explain": "السلوك الكتاتوني ضمن قائمة التشخيص.",
-  "src": "p.91 — Diagnosis"
+  "explain": "Catatonic behavior (Memo p.73 | PDF p.74)",
+  "src": "Memo p.73 | PDF p.74"
  },
  {
   "id": "T10-GEN-32",
@@ -1639,8 +1646,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Hint: review 6. Clinical Features (Three Phases) in the memo — the answer is stated there.",
-  "explain": "بادئة، ذهانية حادة، متبقية مزمنة.",
-  "src": "p.92 — 6. Clinical Features (Three Phases)"
+  "explain": "Three Phases of Schizophrenia — Prodromal • Psychotic (acute) • Residual (chronic) (Memo p.75 | PDF p.76)",
+  "src": "Memo p.75 | PDF p.76"
  },
  {
   "id": "T10-GEN-33",
@@ -1655,8 +1662,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Hint: review 6. Clinical Features (Three Phases) in the memo — the answer is stated there.",
-  "explain": "الكشف والتدخل المبكر مهمين خصوصًا في أول نوبة حادة مفاجئة.",
-  "src": "p.93 — 6. Clinical Features (Three Phases)"
+  "explain": "Early detection is important in the diagnosis of Schizophrenia, and if indicated so is early intervention, especially in the case of a first episode where an individual presents with a very acute and sudden onset. (Memo p.75 | PDF p.76)",
+  "src": "Memo p.75 | PDF p.76"
  },
  {
   "id": "T10-GEN-34",
@@ -1672,7 +1679,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Hint: review Treatment Guidelines in the memo — the answer is stated there.",
   "explain": "إرشادات العلاج: معرفي سلوكي وأسري وفن ومجموعات دعم ودواء مضاد للذهان.",
-  "src": "p.93 — Treatment Guidelines"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-35",
@@ -1687,8 +1694,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
-  "explain": "تطبيع التجارب الذهانية تدخل نفسي.",
-  "src": "p.94 — Psychological Interventions"
+  "explain": "Normalize psychotic experiences. (Memo p.76 | PDF p.77)",
+  "src": "Memo p.76 | PDF p.77"
  },
  {
   "id": "T10-GEN-36",
@@ -1704,7 +1711,7 @@ const QUESTIONS = [
   "correct": 3,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
   "explain": "منع العزلة الاجتماعية وتعزيز الأداء الاجتماعي والوقاية من الانتكاسة.",
-  "src": "p.94 — Psychological Interventions"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-37",
@@ -1713,8 +1720,8 @@ const QUESTIONS = [
   "q": "Schizophrenia is not as common as other mental disorders, but it can be very disabling.",
   "correct": true,
   "hint": "Hint: review 1. Definition in the memo — the answer is stated there.",
-  "explain": "صح — أقل شيوعًا لكنه ممكن يسبب إعاقة شديدة.",
-  "src": "p.86 — 1. Definition"
+  "explain": "Although Schizophrenia is not as common as other mental disorders, it can be very disabling. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-38",
@@ -1723,8 +1730,8 @@ const QUESTIONS = [
   "q": "Kraepelin coined the term 'Dementia praecox' in 1893.",
   "correct": true,
   "hint": "Hint: review 2. History (Kraepelin & Bleuler) in the memo — the answer is stated there.",
-  "explain": "صح — كرابلن سنة 1893.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "explain": "Schizophrenia as a medical label originates from the work of Emil Kraepelin (1893) who coined the term “Dementia praecox”, believing that Schizophrenia was an early form of Dementia. (Memo p.68 | PDF p.69)",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-GEN-39",
@@ -1734,7 +1741,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 2. History (Kraepelin & Bleuler) in the memo — the answer is stated there.",
   "explain": "غلط — schiz انقسام وphren عقل.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-40",
@@ -1744,7 +1751,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review 3. Etiology & Risk Factors (Risk Factors) in the memo — the answer is stated there.",
   "explain": "صح — الطبقة الاجتماعية المنخفضة عامل خطر.",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-41",
@@ -1754,7 +1761,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 3. Etiology & Risk Factors in the memo — the answer is stated there.",
   "explain": "غلط — السبب لسه غير واضح.",
-  "src": "p.88 — 3. Etiology & Risk Factors"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-42",
@@ -1764,7 +1771,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 4. Types of Schizophrenia in the memo — the answer is stated there.",
   "explain": "غلط — المتبقي ما عادش عنده ضلالات أو هلاوس، لكن بلا دافع أو اهتمام.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-43",
@@ -1773,8 +1780,8 @@ const QUESTIONS = [
   "q": "Hallucinations are false sensory perceptions not associated with real external stimuli.",
   "correct": true,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
-  "explain": "صح — ده تعريف الهلوسة.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "explain": "False sensory perception not associated with real external stimuli; there may or may not be a delusional interpretation of the hallucinatory experience. (Memo p.71 | PDF p.72)",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-GEN-44",
@@ -1784,7 +1791,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 5. Symptoms (Hallucinations) in the memo — the answer is stated there.",
   "explain": "غلط — الذوقية طعم، والشم هلوسة شمية. فخ متكرر.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-45",
@@ -1794,7 +1801,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 5. Symptoms (Delusions) in the memo — the answer is stated there.",
   "explain": "غلط — ده الوهم Illusion؛ الضلال معتقد خاطئ ثابت.",
-  "src": "p.90 — 5. Symptoms (Delusions)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-46",
@@ -1804,7 +1811,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 5. Symptoms (Negative symptoms) in the memo — the answer is stated there.",
   "explain": "غلط — تسطح الوجدان عرض سلبي.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-47",
@@ -1813,8 +1820,8 @@ const QUESTIONS = [
   "q": "Reduced feelings of pleasure in everyday life is a negative symptom.",
   "correct": true,
   "hint": "Hint: review 5. Symptoms (Negative symptoms) in the memo — the answer is stated there.",
-  "explain": "صح — قلة الاستمتاع عرض سلبي.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "explain": "Reduced feelings of pleasure in everyday life (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-48",
@@ -1823,8 +1830,8 @@ const QUESTIONS = [
   "q": "Cognitive symptoms may include changes in memory and other aspects of thinking.",
   "correct": true,
   "hint": "Hint: review 5. Symptoms (Cognitive symptoms) in the memo — the answer is stated there.",
-  "explain": "صح — الأعراض المعرفية بتشمل الذاكرة والتفكير.",
-  "src": "p.90 — 5. Symptoms (Cognitive symptoms)"
+  "explain": "The cognitive symptoms are more severe and patients may notice changes in their memory or other aspects of thinking. (Memo p.72 | PDF p.73)",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-GEN-49",
@@ -1834,7 +1841,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Hint: review Diagnosis in the memo — the answer is stated there.",
   "explain": "صح — غالبًا بيكونوا مكتئبين.",
-  "src": "p.91 — Diagnosis"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-50",
@@ -1844,7 +1851,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Hint: review 6. Clinical Features (Three Phases) in the memo — the answer is stated there.",
   "explain": "غلط — الذهانية حادة، والمتبقية هي المزمنة.",
-  "src": "p.92 — 6. Clinical Features (Three Phases)"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-GEN-51",
@@ -1853,8 +1860,8 @@ const QUESTIONS = [
   "q": "Where there is increased risk of harm, the nurse should develop risk management strategies.",
   "correct": true,
   "hint": "Hint: review Psychological Interventions in the memo — the answer is stated there.",
-  "explain": "صح — مع زيادة خطر الأذى لازم استراتيجيات إدارة مخاطر.",
-  "src": "p.94 — Psychological Interventions"
+  "explain": "Also where there is an increased risk of harm to others and or self, including self-neglect, the nurse should develop appropriate risk management strategies. (Memo p.76 | PDF p.77)",
+  "src": "Memo p.76 | PDF p.77"
  },
  {
   "id": "L-T10-GEN-52",
@@ -1864,7 +1871,7 @@ const QUESTIONS = [
   "model": "Positive: hallucinations, delusions (also thought disorders, movement disorders). Negative: flat affect, reduced feelings of pleasure, difficulty beginning and sustaining activities, reduced speaking. Cognitive: poor executive functioning, trouble focusing or paying attention, problems with working memory.",
   "hint": "Hint: review 5. Symptoms in the memo — the answer is stated there.",
   "explain": "Positive: hallucinations, delusions (also thought disorders, movement disorders). Negative: flat affect, reduced feelings of pleasure, difficulty beginning and sustaining activities, reduced speaking. Cognitive: poor executive functioning, trouble focusing or paying attention, problems with working memory.",
-  "src": "p.89-90 — 5. Symptoms"
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "L-T10-GEN-53",
@@ -1874,7 +1881,7 @@ const QUESTIONS = [
   "model": "Presence amongst first-degree relatives — Age between 16 and 40 years — Gender: early onset for men — Poor prenatal nutrition — Obstetric complications — Low social class — Substance misuse (stimulants).",
   "hint": "Hint: review 3. Etiology & Risk Factors (Risk Factors) in the memo — the answer is stated there.",
   "explain": "Presence amongst first-degree relatives — Age between 16 and 40 years — Gender: early onset for men — Poor prenatal nutrition — Obstetric complications — Low social class — Substance misuse (stimulants).",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "src": "Memo pp.68-77 | Topic 10"
  }
 ];
 const AM_MCQ = [];
@@ -1882,182 +1889,182 @@ const AM_QA = [
  {
   "id": "T10-CARD-01",
   "q": "What is Schizophrenia?",
-  "a": "A chronic and severe disorder that affects how a person thinks, feels, and acts. — اضطراب مزمن وشديد بيأثر في التفكير والمشاعر والتصرفات.",
-  "src": "p.86 — 1. Definition"
+  "a": "A chronic and severe disorder that affects how a person thinks, feels, and acts.\nاضطراب مزمن وشديد بيأثر في التفكير والمشاعر والتصرفات.",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-CARD-02",
   "q": "How common is Schizophrenia in a lifetime?",
-  "a": "Approximately 7 or 8 individuals out of 1,000; prevalent in about 0.7% of the worldwide population (book figures). — 7 أو 8 من كل 1000، و0.7% من سكان العالم.",
-  "src": "p.86 — 1. Definition"
+  "a": "Approximately 7 or 8 individuals out of 1,000; prevalent in about 0.7% of the worldwide population (book figures). — 7\nأو 8 من كل 1000، و0.7% من سكان العالم.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-03",
   "q": "⚠ Note: lifetime figure vs prevalence?",
-  "a": "The lifetime figure (7-8 per 1,000) is not the same as prevalence at a given time; the book's figures are kept as written for the exam. — رقم العمر غير نسبة الانتشار في وقت معين.",
-  "src": "p.86 — 1. Definition"
+  "a": "The lifetime figure (7-8 per 1,000) is not the same as prevalence at a given time; the book's figures are kept as written for the exam.\nرقم العمر غير نسبة الانتشار في وقت معين.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-04",
   "q": "Who coined 'Dementia praecox' and when?",
-  "a": "Emil Kraepelin, 1893 — believing Schizophrenia was an early form of Dementia. — كرابلن 1893.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "a": "Emil Kraepelin, 1893 — believing Schizophrenia was an early form of Dementia.\nكرابلن 1893.",
+  "src": "Memo p.68 | PDF p.69"
  },
  {
   "id": "T10-CARD-05",
   "q": "Who first used 'Schizophrenia' and when?",
-  "a": "Paul Eugen Bleuler, 1911; 'schiz' = split, 'phren' = mind. — بلويلر 1911.",
-  "src": "p.86 — 2. History (Kraepelin & Bleuler)"
+  "a": "Paul Eugen Bleuler, 1911; 'schiz' = split, 'phren' = mind.\nبلويلر 1911.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-06",
   "q": "Psychotic disorders include…?",
-  "a": "Schizoaffective disorder, delusional disorder, brief psychotic episodes, psychotic Depression, bipolar affective disorder, drug-induced psychosis. — قائمة الاضطرابات الذهانية.",
-  "src": "p.86-87 — 2. History (Psychotic disorders)"
+  "a": "Schizoaffective disorder, delusional disorder, brief psychotic episodes, psychotic Depression, bipolar affective disorder, drug-induced psychosis.\nقائمة الاضطرابات الذهانية.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-07",
   "q": "Risk factors for Schizophrenia?",
-  "a": "First-degree relatives; age 16-40; early onset for men; poor prenatal nutrition; obstetric complications; low social class; substance misuse (stimulants). — عوامل الخطر السبعة.",
-  "src": "p.87 — 3. Etiology & Risk Factors (Risk Factors)"
+  "a": "First-degree relatives; age 16-40; early onset for men; poor prenatal nutrition; obstetric complications; low social class; substance misuse (stimulants).\nعوامل الخطر السبعة.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-08",
   "q": "What is the cause of Schizophrenia?",
-  "a": "Still unclear; theories include genetics, brain chemistry imbalance, possible viral infections and immune disorders. — السبب لسه غير واضح.",
-  "src": "p.88 — 3. Etiology & Risk Factors"
+  "a": "Still unclear; theories include genetics, brain chemistry imbalance, possible viral infections and immune disorders.\nالسبب لسه غير واضح.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-09",
   "q": "Paranoid Schizophrenia?",
-  "a": "Feels extremely suspicious, persecuted, or grandiose, or a combination. — شك شديد واضطهاد وعظمة.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "Feels extremely suspicious, persecuted, or grandiose, or a combination.\nشك شديد واضطهاد وعظمة.",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-CARD-10",
   "q": "Disorganized Schizophrenia?",
-  "a": "Often incoherent in speech and thought, but may not have delusions. — كلام وتفكير غير متماسك.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "Often incoherent in speech and thought, but may not have delusions.\nكلام وتفكير غير متماسك.",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-CARD-11",
   "q": "Catatonic Schizophrenia?",
-  "a": "Withdrawn, mute, and negative, often assuming very unusual body positions. — منسحب وصامت وأوضاع غريبة.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "Withdrawn, mute, and negative, often assuming very unusual body positions.\nمنسحب وصامت وأوضاع غريبة.",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-CARD-12",
   "q": "Residual Schizophrenia?",
-  "a": "No longer experiencing delusions or hallucinations, but has no motivation or interest in life. — بلا ضلالات أو هلاوس وبلا دافع.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "No longer experiencing delusions or hallucinations, but has no motivation or interest in life.\nبلا ضلالات أو هلاوس وبلا دافع.",
+  "src": "Memo p.70 | PDF p.71"
  },
  {
   "id": "T10-CARD-13",
   "q": "⚠ Note: book subtypes classification?",
-  "a": "The subtype classification is historical in the book; DSM-5 removed the traditional Schizophrenia subtypes. Book content is kept as written for the exam. — تصنيف تاريخي في الكتاب.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "The subtype classification is historical in the book; DSM-5 removed the traditional Schizophrenia subtypes. Book content is kept as written for the exam.\nتصنيف تاريخي في الكتاب.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-14",
   "q": "Three symptom categories?",
-  "a": "Positive, negative, and cognitive. — إيجابية وسلبية ومعرفية.",
-  "src": "p.89 — 5. Symptoms"
+  "a": "Positive, negative, and cognitive.\nإيجابية وسلبية ومعرفية.",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-CARD-15",
   "q": "What is a hallucination?",
-  "a": "False sensory perception not associated with real external stimuli. — إدراك حسي خاطئ بلا مثير حقيقي.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "a": "False sensory perception not associated with real external stimuli.\nإدراك حسي خاطئ بلا مثير حقيقي.",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-CARD-16",
   "q": "Five types of hallucination?",
-  "a": "Auditory (sound/voices), visual (flashes/light), olfactory (smell), gustatory (taste), tactile (touch). — سمعية وبصرية وشمية وذوقية ولمسية.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "a": "Auditory (sound/voices), visual (flashes/light), olfactory (smell), gustatory (taste), tactile (touch).\nسمعية وبصرية وشمية وذوقية ولمسية.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-17",
   "q": "⚠ Trap: Gustatory hallucination?",
-  "a": "False perception of taste — not smell. Smell is olfactory hallucination. — ذوقية يعني طعم مش شم.",
-  "src": "p.89 — 5. Symptoms (Hallucinations)"
+  "a": "False perception of taste — not smell. Smell is olfactory hallucination.\nذوقية يعني طعم مش شم.",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-CARD-18",
   "q": "What is a delusion?",
-  "a": "False fixed beliefs that cannot change by conflicting evidence and cannot be corrected by experience or reasoning. — معتقد خاطئ ثابت.",
-  "src": "p.89 — 5. Symptoms (Delusions)"
+  "a": "False fixed beliefs that cannot change by conflicting evidence and cannot be corrected by experience or reasoning.\nمعتقد خاطئ ثابت.",
+  "src": "Memo p.71 | PDF p.72"
  },
  {
   "id": "T10-CARD-19",
   "q": "⚠ Trap: Delusion vs Illusion?",
-  "a": "Delusion is a false fixed belief; misperception of a real external stimulus is an illusion. — الضلال معتقد، والوهم إدراك خاطئ لمثير موجود.",
-  "src": "p.90 — 5. Symptoms (Delusions)"
+  "a": "Delusion is a false fixed belief; misperception of a real external stimulus is an illusion.\nالضلال معتقد، والوهم إدراك خاطئ لمثير موجود.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-20",
   "q": "Eight types of delusions?",
-  "a": "Control, thought broadcasting, thought insertion, thought withdrawal, persecution, reference, grandiosity, nihilistic. — الأنواع التمانية.",
-  "src": "p.89-90 — 5. Symptoms (Delusions)"
+  "a": "Control, thought broadcasting, thought insertion, thought withdrawal, persecution, reference, grandiosity, nihilistic.\nالأنواع التمانية.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-21",
   "q": "Negative symptoms?",
-  "a": "Flat affect, reduced feelings of pleasure, difficulty beginning/sustaining activities, reduced speaking. — تسطح وجدان وقلة استمتاع وصعوبة بدء أنشطة وقلة كلام.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "a": "Flat affect, reduced feelings of pleasure, difficulty beginning/sustaining activities, reduced speaking.\nتسطح وجدان وقلة استمتاع وصعوبة بدء أنشطة وقلة كلام.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-22",
   "q": "⚠ Trap: Flat affect is positive or negative?",
-  "a": "Negative symptom — reduced expression of emotions via facial expression or voice tone. — عرض سلبي.",
-  "src": "p.90 — 5. Symptoms (Negative symptoms)"
+  "a": "Negative symptom — reduced expression of emotions via facial expression or voice tone.\nعرض سلبي.",
+  "src": "Memo p.72 | PDF p.73"
  },
  {
   "id": "T10-CARD-23",
   "q": "Cognitive symptoms?",
-  "a": "Poor executive functioning, trouble focusing/paying attention, problems with working memory. — وظائف تنفيذية وتركيز وذاكرة عاملة.",
-  "src": "p.90 — 5. Symptoms (Cognitive symptoms)"
+  "a": "Poor executive functioning, trouble focusing/paying attention, problems with working memory.\nوظائف تنفيذية وتركيز وذاكرة عاملة.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-24",
   "q": "Diagnostic rule in the memo?",
-  "a": "At least two listed symptoms present for a significant portion of time within 1 month. — عرضين على الأقل خلال شهر.",
-  "src": "p.91 — Diagnosis"
+  "a": "At least two listed symptoms present for a significant portion of time within 1 month.\nعرضين على الأقل خلال شهر.",
+  "src": "Memo p.73 | PDF p.74"
  },
  {
   "id": "T10-CARD-25",
   "q": "⚠ Note: Is the 1-month criterion enough alone?",
-  "a": "No — the memo notes the 1-month criterion is part of diagnosis and not sufficient alone; signs must persist at least six months with other conditions and exclusions. — الشهر جزء من التشخيص ومش كافي لوحده.",
-  "src": "p.91 — Diagnosis"
+  "a": "No — the memo notes the 1-month criterion is part of diagnosis and not sufficient alone; signs must persist at least six months with other conditions and exclusions.\nالشهر جزء من التشخيص ومش كافي لوحده.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-26",
   "q": "Three phases of Schizophrenia?",
-  "a": "Prodromal → Psychotic (acute) → Residual (chronic). — بادئة ثم ذهانية حادة ثم متبقية مزمنة.",
-  "src": "p.92 — 6. Clinical Features (Three Phases)"
+  "a": "Prodromal → Psychotic (acute) → Residual (chronic).\nبادئة ثم ذهانية حادة ثم متبقية مزمنة.",
+  "src": "Memo p.75 | PDF p.76"
  },
  {
   "id": "T10-CARD-27",
   "q": "Guideline interventions for Schizophrenia?",
-  "a": "Cognitive behavioral therapy, family interventions, art therapy, support groups, antipsychotic medication. — خمس تدخلات بالإرشادات.",
-  "src": "p.93 — Treatment Guidelines"
+  "a": "Cognitive behavioral therapy, family interventions, art therapy, support groups, antipsychotic medication.\nخمس تدخلات بالإرشادات.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-28",
   "q": "Psychological interventions by the nurse?",
-  "a": "Collaborative therapeutic relationship; normalize psychotic experiences; reduce symptoms by modifying thought processes and enhancing coping. — علاقة علاجية وتطبيع وتعديل تفكير.",
-  "src": "p.94 — Psychological Interventions"
+  "a": "Collaborative therapeutic relationship; normalize psychotic experiences; reduce symptoms by modifying thought processes and enhancing coping.\nعلاقة علاجية وتطبيع وتعديل تفكير.",
+  "src": "Memo p.76 | PDF p.77"
  },
  {
   "id": "T10-CARD-29",
   "q": "Other beneficial interventions?",
-  "a": "Prevent social isolation, promote social functioning, focus on relapse prevention, alleviate symptoms. — منع العزلة وتعزيز الأداء والوقاية من الانتكاسة.",
-  "src": "p.94 — Psychological Interventions"
+  "a": "Prevent social isolation, promote social functioning, focus on relapse prevention, alleviate symptoms.\nمنع العزلة وتعزيز الأداء والوقاية من الانتكاسة.",
+  "src": "Memo pp.68-77 | Topic 10"
  },
  {
   "id": "T10-CARD-30",
   "q": "Schizoaffective disorder?",
-  "a": "Symptoms of both Schizophrenia and a major mood disorder such as Depression. — فصام واضطراب مزاج مع بعض.",
-  "src": "p.88 — 4. Types of Schizophrenia"
+  "a": "Symptoms of both Schizophrenia and a major mood disorder such as Depression.\nفصام واضطراب مزاج مع بعض.",
+  "src": "Memo p.70 | PDF p.71"
  }
 ];
 
@@ -2132,7 +2139,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -2368,10 +2375,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 10   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
